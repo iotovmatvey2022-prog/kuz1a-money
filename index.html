@@ -292,7 +292,7 @@
     const damp = (cur, target, lambda, dt) => lerp(cur, target, 1 - Math.exp(-lambda * dt));
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const NOTE = { W: 4.8, H: 2.0, R: 0.075, D: 0.045 };
+    const NOTE = { W: 4.3, H: 2.0, R: 0.075, D: 0.045 };
     const TEX_W = 2048;
     const TEX_H = 1072;
     const BASE_ROT = { x: 0.07, y: -0.36, z: -0.05 };
