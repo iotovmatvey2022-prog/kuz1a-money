@@ -1946,7 +1946,7 @@
         pushArc(-HX, -HY, Math.PI, Math.PI * 1.5);
 
         const zFront = (x, y) => crumple(x, y) + zHalf;
-        const zBack = (x, y) => crumple(x, y) - zHalf;
+        const zBack = (x, y) => -crumple(x, y) - zHalf;
 
         const verts = [];
         const uvs = [];
