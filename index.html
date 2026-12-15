@@ -158,7 +158,7 @@
     .fallback[hidden] { display: none; }
     .fallback-note {
       display: block;
-      width: min(78vw, 920px);
+      width: min(66vw, 780px);
       max-height: 60vh;
       aspect-ratio: 2.4 / 1;
       object-fit: contain;
@@ -292,7 +292,7 @@
     const damp = (cur, target, lambda, dt) => lerp(cur, target, 1 - Math.exp(-lambda * dt));
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const NOTE = { W: 4.3, H: 2.0, R: 0.075, D: 0.045 };
+    const NOTE = { W: 4.3, H: 2.0, R: 0.075, D: 0.003 };
     const TEX_W = 2048;
     const TEX_H = 1072;
     const BASE_ROT = { x: 0.07, y: -0.36, z: -0.05 };
@@ -1879,8 +1879,8 @@
         return [x, y];
       };
 
-      const zHalf = NOTE.D / 2 + 0.004;
-      const zFace = zHalf + 0.0016;
+      const zHalf = NOTE.D / 2 + 0.0003;
+      const zFace = zHalf + 0.00025;
 
       const NX = 96;
       const NY = 52;
@@ -1895,7 +1895,7 @@
             const u = i / NX;
             const v = j / NY;
             const [x, y] = roundMap(u, v);
-            verts.push(x, y, sign * (crumple(x, y) + zFace));
+            verts.push(x, y, crumple(x, y) + sign * zFace);
             uvs.push(sign > 0 ? u : 1 - u, v);
           }
         }
@@ -1946,7 +1946,7 @@
         pushArc(-HX, -HY, Math.PI, Math.PI * 1.5);
 
         const zFront = (x, y) => crumple(x, y) + zHalf;
-        const zBack = (x, y) => -crumple(x, y) - zHalf;
+        const zBack = (x, y) => crumple(x, y) - zHalf;
 
         const verts = [];
         const uvs = [];
@@ -2007,7 +2007,7 @@
       const wall = new THREE.Mesh(
         wallGeo,
         new THREE.MeshStandardMaterial({
-          color: 0x9c9680,
+          color: 0x493725,
           roughness: 0.95,
           metalness: 0.02,
           side: THREE.DoubleSide,
@@ -2042,7 +2042,7 @@
         const sinT = Math.abs(Math.sin(tiltZ));
         const effW = (NOTE.W * cosT + NOTE.H * sinT) * 0.94;
         const effH = (NOTE.W * sinT + NOTE.H * cosT) * 0.94;
-        const scale = Math.min((vW * (narrow ? 0.9 : 0.84)) / effW, (vH * 0.72) / effH, 1.25);
+        const scale = Math.min((vW * (narrow ? 0.78 : 0.66)) / effW, (vH * 0.72) / effH, 1.25);
         note.scale.setScalar(scale);
       }
       resize();
