@@ -292,7 +292,7 @@
     const damp = (cur, target, lambda, dt) => lerp(cur, target, 1 - Math.exp(-lambda * dt));
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const NOTE = { W: 4.3, H: 2.0, R: 0.075, D: 0.003 };
+    const NOTE = { W: 4.3, H: 2.0, R: 0.075, D: 0.0002 };
     const TEX_W = 2048;
     const TEX_H = 1072;
     const BASE_ROT = { x: 0.07, y: -0.36, z: -0.05 };
@@ -1879,8 +1879,8 @@
         return [x, y];
       };
 
-      const zHalf = NOTE.D / 2 + 0.0003;
-      const zFace = zHalf + 0.00025;
+      const zHalf = NOTE.D / 2 + 0.00015;
+      const zFace = zHalf + 0.0001;
 
       const NX = 96;
       const NY = 52;
@@ -2013,6 +2013,7 @@
           side: THREE.DoubleSide,
         })
       );
+      wall.visible = false;
       note.add(wall);
 
       const front = new THREE.Mesh(frontGeo, faceMat(frontTex));
